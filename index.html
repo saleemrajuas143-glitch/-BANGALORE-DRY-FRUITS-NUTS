@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Bangalore Dry Fruits & Nuts — premium dry fruits, nuts and healthy snacks with fast delivery across Bengaluru.">
+  <meta name="theme-color" content="#25140b">
+  <title>Bangalore Dry Fruits & Nuts | Premium Dry Fruits</title>
+
+  <!-- Premium typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+  <style>
+    :root{
+      --ink:#24140c;
+      --ink-2:#3a2114;
+      --gold:#d99b37;
+      --gold-2:#f1c56b;
+      --cream:#fbf8f2;
+      --paper:#fffdf9;
+      --muted:#7c6d62;
+      --line:rgba(36,20,12,.12);
+      --glass:rgba(255,255,255,.68);
+      --shadow:0 24px 70px rgba(49,27,14,.13);
+      --radius:26px;
+      --ease:cubic-bezier(.2,.8,.2,1);
+    }
+    [data-theme="dark"]{
+      --cream:#120b07;
+      --paper:#1a100b;
+      --ink:#fff8ef;
+      --ink-2:#f2d8b5;
+      --muted:#bba996;
+      --line:rgba(255,255,255,.12);
+      --glass:rgba(32,20,13,.72);
+      --shadow:0 24px 80px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;background:var(--cream);color:var(--ink);
+      font-family:"DM Sans",system-ui,sans-serif;
+      transition:background .35s ease,color .35s ease;
+    }
+    body.loading{overflow:hidden}
+    img{display:block;width:100%;object-fit:cover}
+    button,input,textarea,select{font:inherit}
+    button{cursor:pointer}
+    a{color:inherit;text-decoration:none}
+    .container{width:min(1380px,calc(100% - 48px));margin:auto}
+    .serif{font-family:"Playfair Display",Georgia,serif}
+    .gold{color:var(--gold-2)}
+    .eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:.72rem;font-weight:700;color:var(--gold)}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:28px}
+    .section-head h2{font:600 clamp(2rem,3vw,3.2rem)/1.05 "Playfair Display",serif;margin:7px 0 0}
+    .section-head p{max-width:600px;color:var(--muted);margin:0}
+    .btn{
+      border:1px solid transparent;border-radius:999px;padding:13px 22px;
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      font-weight:700;transition:transform .25s var(--ease),box-shadow .25s,background .25s;
+    }
+    .btn:hover{transform:translateY(-3px)}
+    .btn-primary{background:linear-gradient(135deg,#f4c96e,#c98820);color:#231208;box-shadow:0 14px 30px rgba(201,136,32,.22)}
+    .btn-dark{background:var(--ink);color:var(--cream);box-shadow:0 12px 25px rgba(0,0,0,.12)}
+    .btn-ghost{border-color:rgba(217,155,55,.65);color:var(--ink);background:transparent}
+    .btn.small{padding:10px 15px;font-size:.88rem}
+    .icon-btn{
+      width:42px;height:42px;border-radius:50%;border:1px solid var(--line);
+      background:var(--glass);backdrop-filter:blur(15px);color:var(--ink);
+      display:grid;place-items:center;transition:.25s var(--ease)
+    }
+    .icon-btn:hover{transform:translateY(-3px) scale(1.04);border-color:var(--gold)}
+
+    /* Loader */
+    #loader{position:fixed;inset:0;background:#1d1008;z-index:9999;display:grid;place-items:center;transition:opacity .5s,visibility .5s}
+    #loader.hide{opacity:0;visibility:hidden}
+    .loader-mark{width:70px;height:70px;border:2px solid rgba(241,197,107,.25);border-top-color:#f1c56b;border-radius:50%;animation:spin 1s linear infinite}
+    .loader-brand{position:absolute;color:#f1c56b;font-weight:700;letter-spacing:.14em;font-size:.72rem;margin-top:110px}
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    /* Top bars */
+    .announce{
+      background:#1b0f08;color:#f9e2b6;font-size:.8rem;padding:8px 0;border-bottom:1px solid rgba(241,197,107,.2)
+    }
+    .announce .container{display:flex;justify-content:space-between;gap:20px}
+    .top-links{display:flex;gap:22px;align-items:center}
+    .top-links span{opacity:.9}
+
+    /* Header */
+    header{
+      position:sticky;top:0;z-index:1000;background:rgba(255,253,249,.86);
+      border-bottom:1px solid var(--line);backdrop-filter:blur(20px);
+    }
+    [data-theme="dark"] header{background:rgba(18,11,7,.84)}
+    .nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:12px;min-width:250px}
+    .brand-mark{
+      width:48px;height:48px;border:1.5px solid var(--gold);border-radius:50%;
+      display:grid;place-items:center;color:var(--gold);font-size:1.25rem;
+      box-shadow:inset 0 0 0 5px rgba(217,155,55,.08)
+    }
+    .brand strong{display:block;font:700 1.15rem/1 "Playfair Display",serif;letter-spacing:.09em}
+    .brand small{display:block;color:var(--gold);font-size:.67rem;margin-top:4px;letter-spacing:.08em}
+    .nav-links{display:flex;align-items:center;gap:8px}
+    .nav-link{border:0;background:transparent;padding:13px 18px;color:var(--ink);font-weight:700;position:relative}
+    .nav-link:after{content:"";position:absolute;left:18px;right:18px;bottom:5px;height:2px;background:var(--gold);transform:scaleX(0);transition:.25s}
+    .nav-link.active:after,.nav-link:hover:after{transform:scaleX(1)}
+    .nav-actions{display:flex;align-items:center;gap:8px}
+    .cart-count{position:absolute;top:-2px;right:-2px;background:#d91e2b;color:white;font-size:.65rem;width:18px;height:18px;border-radius:50%;display:grid;place-items:center}
+    .hamb{display:none}
+
+    /* Pages */
+    main{min-height:70vh}
+    .page{display:none;animation:pageIn .45s var(--ease)}
+    .page.active{display:block}
+    @keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+    /* Home hero */
+    .hero{
+      min-height:680px;position:relative;display:grid;align-items:center;overflow:hidden;
+      background:#1c0e07;color:#fffaf2;
+    }
+    .hero-media{position:absolute;inset:0}
+    .hero-media img{height:100%;filter:saturate(.9);object-position:center}
+    .hero-media:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(24,11,5,.94) 0%,rgba(24,11,5,.72) 38%,rgba(24,11,5,.18) 75%,rgba(24,11,5,.35) 100%)}
+    .hero-content{position:relative;z-index:2;padding:110px 0 80px;max-width:700px}
+    .hero h1{font:600 clamp(3.4rem,7vw,6.7rem)/.92 "Playfair Display",serif;margin:18px 0 24px;letter-spacing:-.045em}
+    .hero h1 span{color:#f2c463}
+    .hero p{font-size:1.1rem;line-height:1.7;max-width:570px;color:#f1e4d4}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+    .hero-proof{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:42px}
+    .proof{padding:14px 0;border-right:1px solid rgba(255,255,255,.18)}
+    .proof:last-child{border:0}
+    .proof i{color:#f0c15f;font-size:1.15rem}
+    .proof strong{display:block;font-size:.82rem;margin-top:8px}
+    .proof span{display:block;font-size:.7rem;color:#d7c3ac;margin-top:2px}
+
+    .benefits{
+      position:relative;margin-top:-34px;z-index:5;
+      background:rgba(48,29,18,.86);color:#fff;border:1px solid rgba(255,255,255,.15);
+      border-radius:24px;backdrop-filter:blur(22px);box-shadow:var(--shadow)
+    }
+    .benefit-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+    .benefit{padding:23px 25px;display:flex;align-items:center;gap:15px;border-right:1px solid rgba(255,255,255,.15)}
+    .benefit:last-child{border:0}
+    .benefit i{color:#f0bd58;font-size:1.4rem}
+    .benefit strong{display:block;font-size:.92rem}
+    .benefit span{display:block;color:#dccbb7;font-size:.75rem;margin-top:4px}
+
+    .section{padding:88px 0}
+    .product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .product-card{
+      background:var(--paper);border:1px solid var(--line);border-radius:22px;overflow:hidden;
+      box-shadow:0 8px 30px rgba(42,22,11,.06);transition:transform .35s var(--ease),box-shadow .35s,border-color .35s;
+      position:relative
+    }
+    .product-card:hover{transform:translateY(-8px) rotateX(1deg);box-shadow:0 25px 55px rgba(42,22,11,.15);border-color:rgba(217,155,55,.45)}
+    .product-photo{height:240px;position:relative;overflow:hidden;background:#eee}
+    .product-photo img{height:100%;transition:transform .55s var(--ease)}
+    .product-card:hover .product-photo img{transform:scale(1.06)}
+    .badge{position:absolute;top:13px;left:13px;background:#a61d18;color:#fff;border-radius:8px;padding:5px 9px;font-size:.68rem;font-weight:800}
+    .heart{position:absolute;right:12px;top:12px;background:rgba(255,255,255,.86);color:#3a2114;border:0;border-radius:50%;width:36px;height:36px}
+    .product-info{padding:17px}
+    .product-info h3{font:600 1.12rem "Playfair Display",serif;margin:0 0 7px}
+    .stars{color:#d99b37;font-size:.78rem}
+    .price{display:flex;align-items:baseline;gap:8px;margin:12px 0}
+    .price strong{font-size:1.1rem;color:#a8241e}
+    .price del{font-size:.78rem;color:#a79a90}
+    .weight{font-size:.76rem;color:var(--muted)}
+    .product-info .btn{width:100%}
+
+    .category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .category{height:260px;border-radius:24px;overflow:hidden;position:relative;box-shadow:var(--shadow);cursor:pointer}
+    .category img{height:100%;transition:transform .6s var(--ease)}
+    .category:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(20,9,4,.84))}
+    .category:hover img{transform:scale(1.08)}
+    .category-copy{position:absolute;z-index:2;left:20px;bottom:18px;color:white}
+    .category-copy h3{font:600 1.45rem "Playfair Display",serif;margin:0 0 3px}
+    .category-copy span{font-size:.76rem;color:#e8d7c3}
+
+    .stats{background:#25150c;color:#fff;padding:38px 0}
+    .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+    .stat strong{display:block;font:600 2.4rem "Playfair Display",serif;color:#f1c464}
+    .stat span{color:#d9c6b0;font-size:.78rem}
+
+    /* Shop */
+    .page-hero{padding:75px 0 55px;background:radial-gradient(circle at 80% 10%,rgba(217,155,55,.17),transparent 35%),var(--cream)}
+    .page-hero h1{font:600 clamp(3rem,6vw,5.4rem)/.95 "Playfair Display",serif;margin:12px 0}
+    .toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:28px 0}
+    .search{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:5px 15px;min-width:320px}
+    .search input{border:0;outline:0;background:transparent;color:var(--ink);width:100%;padding:9px}
+    .filter-row{display:flex;gap:8px;flex-wrap:wrap}
+    .filter{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:10px 15px}
+    .filter.active{background:var(--ink);color:var(--cream)}
+
+    /* Story */
+    .story-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+    .story-image{border-radius:30px;overflow:hidden;box-shadow:var(--shadow);height:590px}
+    .story-image img{height:100%}
+    .story-copy h2{font:600 clamp(2.5rem,5vw,4.5rem)/1 "Playfair Display",serif;margin:12px 0 24px}
+    .story-copy p{color:var(--muted);line-height:1.85}
+    .values{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+    .value{padding:20px;border:1px solid var(--line);border-radius:20px;background:var(--paper)}
+    .value i{color:var(--gold);font-size:1.2rem}.value strong{display:block;margin-top:9px}.value span{display:block;color:var(--muted);font-size:.78rem;margin-top:5px;line-height:1.5}
+
+    /* Reviews */
+    .review-top{display:grid;grid-template-columns:320px 1fr;gap:28px;margin-bottom:35px}
+    .rating-card,.review-card{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:28px}
+    .rating-big{font:600 5rem/1 "Playfair Display",serif}.rating-card .stars{font-size:1.1rem;margin:10px 0}
+    .bars div{display:grid;grid-template-columns:22px 1fr 35px;gap:8px;align-items:center;font-size:.75rem;margin:7px 0}
+    .bar{height:7px;border-radius:99px;background:#e8ded2;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#c78624,#f0c96c)}
+    .review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .review-card{position:relative}
+    .review-user{display:flex;align-items:center;gap:12px}
+    .avatar{width:46px;height:46px;border-radius:50%;overflow:hidden}
+    .review-user strong{display:block}.review-user span{display:block;color:var(--muted);font-size:.72rem;margin-top:3px}
+    .review-card p{line-height:1.7;color:var(--muted);font-size:.9rem}
+    .review-card .quote{font:600 2rem "Playfair Display",serif;color:var(--gold);position:absolute;right:24px;top:18px}
+
+    /* Contact */
+    .contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:22px}
+    .contact-card{background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:30px;box-shadow:0 12px 35px rgba(42,22,11,.05)}
+    .contact-card h2{font:600 2.5rem "Playfair Display",serif;margin:0 0 10px}
+    .contact-list{display:grid;gap:15px;margin:25px 0}
+    .contact-item{display:flex;gap:14px;align-items:flex-start}
+    .contact-item i{width:40px;height:40px;border-radius:12px;background:rgba(217,155,55,.12);color:var(--gold);display:grid;place-items:center}
+    .contact-item strong{display:block}.contact-item span{display:block;color:var(--muted);font-size:.82rem;margin-top:4px;line-height:1.5}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+    .field{display:grid;gap:6px}.field.full{grid-column:1/-1}
+    .field label{font-size:.75rem;font-weight:700}.field input,.field textarea{
+      border:1px solid var(--line);background:var(--cream);color:var(--ink);border-radius:14px;padding:13px;outline:0
+    }
+    .field textarea{min-height:130px;resize:vertical}.field input:focus,.field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(217,155,55,.1)}
+    .map{height:100%;min-height:520px;border-radius:28px;overflow:hidden;border:1px solid var(--line)}
+    .map iframe{width:100%;height:100%;border:0;filter:saturate(.8)}
+
+    /* FAQ / newsletter */
+    .faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    details{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:17px 19px}
+    summary{cursor:pointer;font-weight:700;list-style:none}.faq-answer{color:var(--muted);font-size:.86rem;line-height:1.7;padding-top:12px}
+    .newsletter{margin-top:60px;border-radius:28px;padding:36px;background:linear-gradient(135deg,#2b180d,#5c3417);color:white;display:flex;justify-content:space-between;align-items:center;gap:20px}
+    .newsletter h3{font:600 2rem "Playfair Display",serif;margin:0 0 6px}.newsletter p{color:#decdb8;margin:0}
+    .news-form{display:flex;background:#fff;border-radius:999px;padding:4px;min-width:min(500px,100%)}
+    .news-form input{flex:1;border:0;outline:0;padding:12px 15px;border-radius:999px}.news-form button{border:0}
+
+    /* Cart drawer */
+    .overlay{position:fixed;inset:0;background:rgba(0,0,0,.42);backdrop-filter:blur(4px);z-index:2000;opacity:0;visibility:hidden;transition:.3s}
+    .overlay.show{opacity:1;visibility:visible}
+    .cart-drawer{position:fixed;right:0;top:0;bottom:0;width:min(450px,100%);background:var(--paper);z-index:2001;transform:translateX(105%);transition:.4s var(--ease);padding:22px;display:flex;flex-direction:column;box-shadow:-30px 0 70px rgba(0,0,0,.18)}
+    .cart-drawer.show{transform:none}
+    .cart-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:16px}
+    .cart-head h3{font:600 1.7rem "Playfair Display",serif;margin:0}
+    #cartItems{flex:1;overflow:auto;padding:14px 0}
+    .cart-item{display:grid;grid-template-columns:68px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+    .cart-item img{width:68px;height:68px;border-radius:14px}
+    .cart-item h4{margin:0 0 4px;font-size:.9rem}.cart-item span{color:var(--muted);font-size:.75rem}
+    .qty{display:flex;align-items:center;gap:8px;margin-top:7px}.qty button{width:25px;height:25px;border:1px solid var(--line);background:transparent;border-radius:50%}
+    .cart-total{border-top:1px solid var(--line);padding-top:16px}.total-line{display:flex;justify-content:space-between;margin:8px 0}.total-line strong{font-size:1.15rem}
+
+    /* Floating / misc */
+    #backTop{position:fixed;right:22px;bottom:22px;z-index:1500;opacity:0;visibility:hidden}
+    #backTop.show{opacity:1;visibility:visible}
+    .whatsapp{position:fixed;left:20px;bottom:20px;z-index:1400;width:55px;height:55px;border-radius:50%;display:grid;place-items:center;background:#1faa59;color:#fff;box-shadow:0 16px 35px rgba(31,170,89,.28)}
+    .reveal{opacity:0;transform:translateY(18px);transition:.65s var(--ease)}.reveal.visible{opacity:1;transform:none}
+    .cursor-dot{position:fixed;z-index:5000;pointer-events:none;width:8px;height:8px;border-radius:50%;background:#f0bd58;transform:translate(-50%,-50%);mix-blend-mode:difference}
+    .cursor-ring{position:fixed;z-index:4999;pointer-events:none;width:30px;height:30px;border:1px solid #f0bd58;border-radius:50%;transform:translate(-50%,-50%);transition:width .2s,height .2s;mix-blend-mode:difference}
+
+    footer{background:#1b0f08;color:#d9c6b0;padding:60px 0 25px}
+    .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:35px}
+    footer h3{color:#fff;font:600 1.1rem "Playfair Display",serif;margin:0 0 15px}
+    footer p,footer a{font-size:.8rem;line-height:1.8;color:#c6b19d}footer a:hover{color:#f1c464}
+    .socials{display:flex;gap:8px;margin-top:15px}.socials a{width:36px;height:36px;border:1px solid rgba(255,255,255,.15);border-radius:50%;display:grid;place-items:center}
+    .copyright{border-top:1px solid rgba(255,255,255,.1);margin-top:35px;padding-top:18px;font-size:.72rem;color:#9d8977}
+
+    @media(max-width:1050px){
+      .nav-links{display:none}.hamb{display:grid}.brand{min-width:auto}
+      .product-grid{grid-template-columns:repeat(3,1fr)}
+      .category-grid{grid-template-columns:repeat(2,1fr)}
+      .hero{min-height:650px}.hero-content{max-width:650px}
+      .review-grid{grid-template-columns:1fr 1fr}.contact-grid{grid-template-columns:1fr}.map{min-height:420px}
+    }
+    @media(max-width:760px){
+      .container{width:min(100% - 28px,1380px)}
+      .announce .container{justify-content:center}.top-links{display:none}
+      .nav{height:70px}.brand strong{font-size:1rem}.brand small{font-size:.56rem}.brand-mark{width:42px;height:42px}
+      .nav-actions .hide-mobile{display:none}
+      .hero{min-height:720px}.hero-media:after{background:linear-gradient(90deg,rgba(24,11,5,.94),rgba(24,11,5,.58))}
+      .hero-content{padding:90px 0 100px}.hero h1{font-size:3.35rem}.hero p{font-size:.95rem}
+      .hero-proof{grid-template-columns:1fr 1fr}.proof:nth-child(2){border:0}
+      .benefit-grid{grid-template-columns:1fr 1fr}.benefit{padding:18px 15px}.benefit:nth-child(2){border:0}.benefit:nth-child(3){border-top:1px solid rgba(255,255,255,.15)}.benefit:nth-child(4){border-top:1px solid rgba(255,255,255,.15);border-right:0}
+      .section{padding:62px 0}.section-head{align-items:start;flex-direction:column}
+      .product-grid{grid-template-columns:1fr 1fr;gap:12px}.product-photo{height:180px}.product-info{padding:13px}.product-info h3{font-size:1rem}
+      .category-grid{grid-template-columns:1fr 1fr;gap:12px}.category{height:190px}
+      .stats-grid{grid-template-columns:1fr 1fr;gap:28px}
+      .story-grid{grid-template-columns:1fr;gap:30px}.story-image{height:430px}
+      .review-top{grid-template-columns:1fr}.review-grid{grid-template-columns:1fr}
+      .form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}
+      .faq-grid{grid-template-columns:1fr}.newsletter{display:block}.news-form{margin-top:20px;min-width:0}
+      .footer-grid{grid-template-columns:1fr 1fr;gap:28px}
+      .search{min-width:100%}
+    }
+    @media(max-width:450px){
+      .product-grid{grid-template-columns:1fr}.product-photo{height:250px}
+      .category-grid{grid-template-columns:1fr}.category{height:220px}
+      .benefit-grid{grid-template-columns:1fr}.benefit{border-right:0!important;border-top:1px solid rgba(255,255,255,.15)}.benefit:first-child{border-top:0}
+      .hero h1{font-size:2.85rem}.footer-grid{grid-template-columns:1fr}
+    }
+    @media(prefers-reduced-motion:reduce){
+      *,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+    }
+
+    /* Functional modal / checkout UI */
+    .modal-wrap{position:fixed;inset:0;z-index:2000;background:rgba(12,7,4,.72);backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;padding:18px}.modal-wrap.show{display:flex}.modal{width:min(760px,100%);max-height:92vh;overflow:auto;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:24px;box-shadow:0 30px 100px rgba(0,0,0,.35);padding:26px;position:relative}.modal.small{width:min(520px,100%)}.modal-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}.modal-head h2{margin:0}.modal-close{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer;font-size:18px}.checkout-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:22px}.checkout-summary{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:18px}.summary-row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line)}.summary-row:last-child{border-bottom:0}.success{padding:18px;border-radius:16px;background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.3)}.toast{position:fixed;right:22px;bottom:22px;z-index:3000;background:#24140c;color:#fff;padding:14px 18px;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.3);transform:translateY(25px);opacity:0;pointer-events:none;transition:.3s}.toast.show{transform:translateY(0);opacity:1}.track-result{margin-top:16px}.order-status{display:flex;gap:8px;align-items:center;margin:10px 0;color:#15803d;font-weight:700}.wishlist-btn.active{color:#e11d48}.product-card{cursor:pointer}.product-card .btn{cursor:pointer}.clickable{cursor:pointer}@media(max-width:720px){.checkout-grid{grid-template-columns:1fr}.modal{padding:20px}.modal-wrap{padding:10px}}
+  </style>
+</head>
+
+<body class="loading">
+  <div id="loader" aria-label="Loading website">
+    <div class="loader-mark"></div><div class="loader-brand">BANGALORE DRY FRUITS & NUTS</div>
+  </div>
+
+  <div class="cursor-dot"></div><div class="cursor-ring"></div>
+
+  <div class="announce">
+    <div class="container">
+      <span><i class="fa-solid fa-truck-fast"></i> Free Delivery on Orders above ₹999 &nbsp;|&nbsp; Same Day Delivery in Bengaluru</span>
+      <div class="top-links"><button type="button" onclick="goPage('contact')"><i class="fa-solid fa-location-dot"></i> Store Location</button><button type="button" onclick="openTrack()">Track Order</button><a href="tel:06360194912">063601 94912</a></div>
+    </div>
+  </div>
+
+  <header>
+    <nav class="nav container" aria-label="Primary navigation">
+      <a class="brand" href="#home" data-page="home">
+        <span class="brand-mark"><i class="fa-solid fa-leaf"></i></span>
+        <span><strong>BANGALORE</strong><small>DRY FRUITS & NUTS · ಬೆಂಗಳೂರು ಡ್ರೈ ಫ್ರೂಟ್ಸ್ & ನಟ್ಸ್</small></span>
+      </a>
+
+      <div class="nav-links">
+        <button class="nav-link active" data-page="home">HOME</button>
+        <button class="nav-link" data-page="shop">SHOP</button>
+        <button class="nav-link" data-page="story">STORY</button>
+        <button class="nav-link" data-page="reviews">REVIEWS</button>
+        <button class="nav-link" data-page="contact">CONTACT</button>
+      </div>
+
+      <div class="nav-actions">
+        <button class="icon-btn hide-mobile" aria-label="Search products" onclick="focusSearch()"><i class="fa-solid fa-magnifying-glass"></i></button>
+        <button class="icon-btn hide-mobile" aria-label="Account" onclick="openAccount()"><i class="fa-regular fa-user"></i></button>
+        <button class="icon-btn" aria-label="Shopping cart" onclick="openCart()" style="position:relative"><i class="fa-solid fa-bag-shopping"></i><span class="cart-count" id="cartCount">0</span></button>
+        <button class="icon-btn" aria-label="Toggle dark mode" id="themeToggle"><i class="fa-solid fa-moon"></i></button>
+        <button class="icon-btn hamb" aria-label="Open menu" id="menuBtn"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </nav>
+
+    <div id="mobileMenu" style="display:none;border-top:1px solid var(--line);padding:8px 14px 15px;background:var(--paper)">
+      <button class="nav-link" data-page="home">HOME</button>
+      <button class="nav-link" data-page="shop">SHOP</button>
+      <button class="nav-link" data-page="story">STORY</button>
+      <button class="nav-link" data-page="reviews">REVIEWS</button>
+      <button class="nav-link" data-page="contact">CONTACT</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME PAGE ONLY -->
+    <section class="page active" id="page-home">
+      <div class="hero">
+        <div class="hero-media" data-parallax><img src="https://images.pexels.com/photos/5202093/pexels-photo-5202093.jpeg?auto=compress&cs=tinysrgb&w=2200" alt="Premium assortment of almonds, cashews and pistachios"></div>
+        <div class="container hero-content">
+          <div class="eyebrow">Premium • Fresh • Handpicked</div>
+          <h1>Pure Goodness.<br><span>Packed with Care.</span></h1>
+          <p>Premium quality dry fruits, nuts & healthy snacks — carefully selected for freshness, packed hygienically, and delivered across Bengaluru.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" data-page="shop">SHOP NOW <i class="fa-solid fa-arrow-right"></i></button>
+            <button class="btn btn-ghost" style="color:#fff;border-color:#f0bd58" data-page="story">OUR STORY <i class="fa-solid fa-play"></i></button>
+          </div>
+          <div class="hero-proof">
+            <div class="proof"><i class="fa-solid fa-seedling"></i><strong>100% Natural</strong><span>Premium Quality</span></div>
+            <div class="proof"><i class="fa-solid fa-certificate"></i><strong>Hygienically</strong><span>Packed</span></div>
+            <div class="proof"><i class="fa-solid fa-truck"></i><strong>Fast & Safe</strong><span>Delivery</span></div>
+            <div class="proof"><i class="fa-solid fa-shield-heart"></i><strong>Trusted by</strong><span>Thousands</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container benefits reveal">
+        <div class="benefit-grid">
+          <div class="benefit"><i class="fa-solid fa-motorcycle"></i><div><strong>Same Day Delivery</strong><span>Across Bengaluru</span></div></div>
+          <div class="benefit"><i class="fa-solid fa-box"></i><div><strong>Free Shipping</strong><span>On Orders Above ₹999</span></div></div>
+          <div class="benefit"><i class="fa-solid fa-lock"></i><div><strong>Secure Payments</strong><span>100% Safe & Secure</span></div></div>
+          <div class="benefit"><i class="fa-solid fa-rotate-left"></i><div><strong>Easy Returns</strong><span>Hassle Free Returns</span></div></div>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-head reveal">
+            <div><div class="eyebrow">Curated for you</div><h2>Best Sellers</h2></div>
+            <button class="btn btn-ghost small" data-page="shop">VIEW ALL PRODUCTS <i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+          <div class="product-grid" id="homeProducts"></div>
+        </div>
+      </section>
+
+      <section class="section" style="padding-top:20px">
+        <div class="container">
+          <div class="section-head reveal">
+            <div><div class="eyebrow">Shop by category</div><h2>Goodness in Every Bowl</h2></div>
+          </div>
+          <div class="category-grid">
+            <div class="category reveal clickable" onclick="goCategory('nuts')"><img src="https://images.pexels.com/photos/8524295/pexels-photo-8524295.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Almonds"><div class="category-copy"><h3>Almonds</h3><span>California • Premium grade</span></div></div>
+            <div class="category reveal clickable" onclick="goCategory('mix')"><img src="https://images.pexels.com/photos/86649/pexels-photo-86649.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Mixed nuts"><div class="category-copy"><h3>Mixed Nuts</h3><span>Crunchy • Naturally delicious</span></div></div>
+            <div class="category reveal clickable" onclick="goCategory('dry')"><img src="https://images.pexels.com/photos/11350074/pexels-photo-11350074.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Dry fruits in jar"><div class="category-copy"><h3>Dried Fruits</h3><span>Sweet • Soft • Naturally preserved</span></div></div>
+            <div class="category reveal clickable" onclick="goCategory('mix')"><img src="https://images.pexels.com/photos/3872418/pexels-photo-3872418.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Assorted dried fruits"><div class="category-copy"><h3>Premium Mixes</h3><span>Everyday energy • Gourmet taste</span></div></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="stats">
+        <div class="container stats-grid">
+          <div class="stat"><strong data-count="8">0+</strong><span>Years of Trust & Service</span></div>
+          <div class="stat"><strong data-count="50">0K+</strong><span>Happy Customers</span></div>
+          <div class="stat"><strong data-count="100">0+</strong><span>Premium Products</span></div>
+          <div class="stat"><strong data-count="4.2">0</strong><span>Google Rating · 302+ Reviews</span></div>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="container">
+          <div class="newsletter reveal">
+            <div><div class="eyebrow" style="color:#f0bd58">Fresh updates</div><h3>Get offers worth sharing.</h3><p>New arrivals, festive boxes and exclusive discounts — straight to your inbox.</p></div>
+            <form class="news-form" onsubmit="subscribe(event)"><input required type="email" placeholder="Your email address" aria-label="Email address"><button class="btn btn-primary" type="submit">SUBSCRIBE</button></form>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- SHOP PAGE ONLY -->
+    <section class="page" id="page-shop">
+      <div class="page-hero">
+        <div class="container">
+          <div class="eyebrow">Our collection</div>
+          <h1>Shop the Good Stuff.</h1>
+          <p style="max-width:650px;color:var(--muted);line-height:1.7">Premium nuts, dry fruits, trail mixes and gifting favourites — selected with the same care we use in-store.</p>
+          <div class="toolbar">
+            <div class="search"><i class="fa-solid fa-magnifying-glass"></i><input id="searchInput" type="search" placeholder="Search almonds, cashews, dates..." oninput="renderShop()"></div>
+            <div class="filter-row">
+              <button class="filter active" data-filter="all">All</button><button class="filter" data-filter="nuts">Nuts</button><button class="filter" data-filter="dry">Dry Fruits</button><button class="filter" data-filter="mix">Mixes</button>
+            </div>
+          </div>
+          <div class="product-grid" id="shopProducts"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STORY PAGE ONLY -->
+    <section class="page" id="page-story">
+      <div class="page-hero"><div class="container"><div class="eyebrow">Our story</div><h1>From a neighbourhood store<br>to a trusted name.</h1></div></div>
+      <section class="section" style="padding-top:25px">
+        <div class="container story-grid">
+          <div class="story-image reveal"><img src="https://images.pexels.com/photos/7427428/pexels-photo-7427428.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="Dry fruit market display"></div>
+          <div class="story-copy reveal">
+            <div class="eyebrow">Bangalore Dry Fruits & Nuts</div>
+            <h2>Freshness you can see. Quality you can trust.</h2>
+            <p>We believe dry fruits should taste as good as they look. Our range is selected for freshness, sorted carefully, packed hygienically and offered at honest prices.</p>
+            <p>What started as a local dry-fruit store has grown through repeat customers, word of mouth and a simple promise: give every customer the quality we would proudly serve at home.</p>
+            <div class="values">
+              <div class="value"><i class="fa-solid fa-leaf"></i><strong>Carefully Selected</strong><span>Quality-focused sourcing and visual checks before packing.</span></div>
+              <div class="value"><i class="fa-solid fa-box-open"></i><strong>Hygienic Packing</strong><span>Clean, practical packaging designed to protect freshness.</span></div>
+              <div class="value"><i class="fa-solid fa-hand-holding-heart"></i><strong>Customer First</strong><span>Friendly service, clear pricing and responsive support.</span></div>
+              <div class="value"><i class="fa-solid fa-truck-fast"></i><strong>Fast Delivery</strong><span>Convenient delivery across Bengaluru for everyday orders.</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- REVIEWS PAGE ONLY -->
+    <section class="page" id="page-reviews">
+      <div class="page-hero"><div class="container"><div class="eyebrow">Customer love</div><h1>4.2 ★ from 302 reviews.</h1><p style="max-width:650px;color:var(--muted);line-height:1.7">Real feedback from customers who shop for everyday snacking, gifting and premium dry fruits.</p></div></div>
+      <section class="section" style="padding-top:25px">
+        <div class="container">
+          <div class="review-top">
+            <div class="rating-card reveal">
+              <div class="rating-big">4.2</div><div class="stars">★★★★★</div><strong>302 reviews</strong>
+              <div class="bars" style="margin-top:22px">
+                <div><span>5</span><div class="bar"><i style="width:72%"></i></div><span>72%</span></div>
+                <div><span>4</span><div class="bar"><i style="width:16%"></i></div><span>16%</span></div>
+                <div><span>3</span><div class="bar"><i style="width:7%"></i></div><span>7%</span></div>
+                <div><span>2</span><div class="bar"><i style="width:2%"></i></div><span>2%</span></div>
+                <div><span>1</span><div class="bar"><i style="width:3%"></i></div><span>3%</span></div>
+              </div>
+              <button class="btn btn-dark" style="width:100%;margin-top:20px" onclick="openReview()">WRITE A REVIEW</button>
+            </div>
+            <div class="review-card reveal" style="display:flex;align-items:center;overflow:hidden;padding:0">
+              <img src="https://images.pexels.com/photos/5507692/pexels-photo-5507692.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Premium nuts in a glass jar" style="height:100%;min-height:280px;max-width:48%">
+              <div style="padding:28px"><div class="eyebrow">What customers notice</div><h2 class="serif" style="font-size:2.1rem;margin:9px 0">Fresh products, friendly service and competitive rates.</h2><p style="color:var(--muted);line-height:1.7">Customers frequently mention freshness, product quality, staff friendliness and pricing. We also take critical feedback seriously — it helps us improve.</p></div>
+            </div>
+          </div>
+
+          <div class="review-grid">
+            <article class="review-card reveal"><span class="quote">“</span><div class="review-user"><div class="avatar"><img src="https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg?auto=compress&cs=tinysrgb&w=200" alt=""></div><div><strong>Karthik HS</strong><span>4 reviews · 13 photos</span></div></div><div class="stars" style="margin-top:18px">★★★★★</div><p>“Very fresh dry fruits and disciplined staff. Good prices and a happy shopping experience.”</p><small style="color:var(--muted)">4 months ago</small></article>
+            <article class="review-card reveal"><span class="quote">“</span><div class="review-user"><div class="avatar"><img src="https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=200" alt=""></div><div><strong>v c r gaming</strong><span>Local Guide · 23 reviews · 17 photos</span></div></div><div class="stars" style="margin-top:18px">★★★★☆</div><p>“I've been purchasing for years. One recent walnut-kernel purchase was disappointing, especially compared with earlier quality.”</p><small style="color:var(--muted)">7 months ago</small></article>
+            <article class="review-card reveal"><span class="quote">“</span><div class="review-user"><div class="avatar"><img src="https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=200" alt=""></div><div><strong>Bhasvitha Angadi</strong><span>2 reviews</span></div></div><div class="stars" style="margin-top:18px">★★★★★</div><p>“Fresh dry fruits, good quality and reasonable pricing. Customer service was good. Will visit again.”</p><small style="color:var(--muted)">5 months ago</small></article>
+          </div>
+
+          <div class="section-head" style="margin-top:70px"><div><div class="eyebrow">Common themes</div><h2>What people talk about</h2></div></div>
+          <div class="filter-row"><span class="filter">#freshness</span><span class="filter">#reasonableRates</span><span class="filter">#organicProducts</span><span class="filter">#affordability</span><span class="filter">#friendlyStaff</span><span class="filter">#chocolates</span></div>
+        </div>
+      </section>
+    </section>
+
+    <!-- CONTACT PAGE ONLY -->
+    <section class="page" id="page-contact">
+      <div class="page-hero"><div class="container"><div class="eyebrow">Visit or contact us</div><h1>Let’s talk dry fruits.</h1><p style="max-width:650px;color:var(--muted);line-height:1.7">Need a recommendation, bulk order, gift box or delivery update? Reach our store team directly.</p></div></div>
+      <section class="section" style="padding-top:25px">
+        <div class="container contact-grid">
+          <div class="contact-card reveal">
+            <h2>Store details</h2>
+            <p style="color:var(--muted);line-height:1.7">Bangalore Dry Fruits & Nuts — JP Nagar 7th Phase, Bengaluru.</p>
+            <div class="contact-list">
+              <div class="contact-item"><i class="fa-solid fa-location-dot"></i><div><strong>Address</strong><span>Kothnur Dinne Main Rd, Nrupathunga Nagar, Gaurav Nagar, JP Nagar 7th Phase, J. P. Nagar, Bengaluru, Karnataka 560062</span></div></div>
+              <div class="contact-item"><i class="fa-solid fa-phone"></i><div><strong>Phone</strong><span><a href="tel:06360194912">063601 94912</a></span></div></div>
+              <div class="contact-item"><i class="fa-solid fa-clock"></i><div><strong>Opening hours</strong><span>Open today · Closes 9:30 PM</span></div></div>
+              <div class="contact-item"><i class="fa-solid fa-truck"></i><div><strong>Services</strong><span>In-store shopping · Delivery</span></div></div>
+            </div>
+            <div style="display:flex;gap:9px;flex-wrap:wrap">
+              <a class="btn btn-primary" href="tel:06360194912"><i class="fa-solid fa-phone"></i> CALL STORE</a>
+              <a class="btn btn-dark" target="_blank" rel="noopener" href="https://wa.me/916360194912?text=Hello%20Bangalore%20Dry%20Fruits%20%26%20Nuts"><i class="fa-brands fa-whatsapp"></i> WHATSAPP</a>
+            </div>
+          </div>
+          <div class="contact-card reveal">
+            <h2>Send a message</h2>
+            <form onsubmit="contactSubmit(event)">
+              <div class="form-grid">
+                <div class="field"><label for="name">Name</label><input id="name" required placeholder="Your name"></div>
+                <div class="field"><label for="phone">Phone</label><input id="phone" required pattern="[0-9 +()-]{8,}" placeholder="Your phone"></div>
+                <div class="field full"><label for="email">Email</label><input id="email" type="email" required placeholder="you@example.com"></div>
+                <div class="field full"><label for="message">Message</label><textarea id="message" required placeholder="Tell us what you need..."></textarea></div>
+                <div class="field full"><button class="btn btn-primary" type="submit">SEND MESSAGE <i class="fa-solid fa-paper-plane"></i></button></div>
+              </div>
+            </form>
+          </div>
+          <div class="map reveal">
+            <iframe loading="lazy" allowfullscreen src="https://www.google.com/maps?q=Kothnur%20Dinne%20Main%20Rd,%20JP%20Nagar%207th%20Phase,%20Bengaluru,%20Karnataka%20560062&output=embed" title="Bangalore Dry Fruits & Nuts location map"></iframe>
+          </div>
+          <div class="contact-card reveal">
+            <div class="eyebrow">Frequently asked</div><h2>Quick answers.</h2>
+            <div class="faq-grid">
+              <details><summary>Do you deliver across Bengaluru?</summary><div class="faq-answer">Yes. We offer delivery across Bengaluru; same-day delivery is available depending on location and order timing.</div></details>
+              <details><summary>Do you take bulk / gifting orders?</summary><div class="faq-answer">Yes. Contact the store for bulk quantities, festive packs and gifting requirements.</div></details>
+              <details><summary>What payment methods are accepted?</summary><div class="faq-answer">The website demo supports a cart flow. Connect your preferred payment gateway before accepting live payments.</div></details>
+              <details><summary>Can I visit the store?</summary><div class="faq-answer">Yes. The store is in JP Nagar 7th Phase, Bengaluru. Please call before visiting for current stock or special orders.</div></details>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div><div class="brand"><span class="brand-mark"><i class="fa-solid fa-leaf"></i></span><span><strong style="color:#fff">BANGALORE</strong><small>DRY FRUITS & NUTS</small></span></div><p style="margin-top:18px">Premium dry fruits, nuts and healthy snacks, packed with care in Bengaluru.</p><div class="socials"><a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a><a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a><a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a><a href="https://wa.me/916360194912" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a></div></div>
+      <div><h3>Explore</h3><p><a href="#home" data-page="home">Home</a><br><a href="#shop" data-page="shop">Shop</a><br><a href="#story" data-page="story">Our Story</a><br><a href="#reviews" data-page="reviews">Reviews</a></p></div>
+      <div><h3>Customer Care</h3><p><a href="#contact" data-page="contact">Contact Us</a><br><a href="#contact" data-page="contact">Delivery Info</a><br><a href="#contact" data-page="contact">Bulk Orders</a><br><a href="#contact" data-page="contact">FAQs</a></p></div>
+      <div><h3>Visit us</h3><p>Kothnur Dinne Main Rd,<br>JP Nagar 7th Phase,<br>Bengaluru 560062</p><p><a href="tel:06360194912">063601 94912</a></p></div>
+    </div>
+    <div class="container copyright">© 2026 Bangalore Dry Fruits & Nuts. Demo storefront UI — connect your backend, inventory and payment gateway before production checkout.</div>
+  </footer>
+
+  <a class="whatsapp" href="https://wa.me/916360194912?text=Hello%20Bangalore%20Dry%20Fruits%20%26%20Nuts" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp fa-lg"></i></a>
+  <button class="icon-btn" id="backTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+  <div class="overlay" id="overlay" onclick="closeCart()"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart">
+    <div class="cart-head"><h3>Your Cart</h3><button class="icon-btn" onclick="closeCart()" aria-label="Close cart"><i class="fa-solid fa-xmark"></i></button></div>
+    <div id="cartItems"></div>
+    <div class="cart-total">
+      <div class="total-line"><span>Subtotal</span><strong id="cartSubtotal">₹0</strong></div>
+      <div class="total-line"><span>Delivery</span><span id="deliveryText">Calculated at checkout</span></div>
+      <button class="btn btn-primary" style="width:100%;margin-top:12px" onclick="checkout()">PROCEED TO CHECKOUT</button>
+    </div>
+  </aside>
+
+  <!-- Account modal -->
+  <div class="modal-wrap" id="accountModal" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
+    <div class="modal small"><div class="modal-head"><h2 id="accountTitle">My Account</h2><button class="modal-close" onclick="closeModal('accountModal')" aria-label="Close">×</button></div>
+      <p style="color:var(--muted)">Save your details on this device for faster checkout.</p>
+      <form onsubmit="saveAccount(event)"><div class="field"><label for="accountName">Name</label><input id="accountName" required></div><div class="field" style="margin-top:12px"><label for="accountPhone">Phone</label><input id="accountPhone" required pattern="[0-9 +()-]{8,}"></div><button class="btn btn-primary" style="width:100%;margin-top:16px">SAVE DETAILS</button></form>
+    </div>
+  </div>
+
+  <!-- Checkout modal -->
+  <div class="modal-wrap" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <div class="modal"><div class="modal-head"><h2 id="checkoutTitle">Secure Checkout</h2><button class="modal-close" onclick="closeModal('checkoutModal')" aria-label="Close">×</button></div>
+      <div id="checkoutBody"></div>
+    </div>
+  </div>
+
+  <!-- Track order modal -->
+  <div class="modal-wrap" id="trackModal" role="dialog" aria-modal="true" aria-labelledby="trackTitle">
+    <div class="modal small"><div class="modal-head"><h2 id="trackTitle">Track Your Order</h2><button class="modal-close" onclick="closeModal('trackModal')" aria-label="Close">×</button></div>
+      <form onsubmit="trackOrder(event)"><div class="field"><label for="trackInput">Order ID</label><input id="trackInput" placeholder="Example: BDN-20260827-1234" required></div><button class="btn btn-primary" style="width:100%;margin-top:14px">TRACK ORDER</button></form><div id="trackResult" class="track-result"></div>
+    </div>
+  </div>
+
+  <!-- Review modal -->
+  <div class="modal-wrap" id="reviewModal" role="dialog" aria-modal="true" aria-labelledby="reviewTitle">
+    <div class="modal small"><div class="modal-head"><h2 id="reviewTitle">Write a Review</h2><button class="modal-close" onclick="closeModal('reviewModal')" aria-label="Close">×</button></div>
+      <form onsubmit="submitReview(event)"><div class="field"><label for="reviewName">Name</label><input id="reviewName" required></div><div class="field" style="margin-top:12px"><label for="reviewRating">Rating</label><select id="reviewRating" required><option value="5">★★★★★ — 5</option><option value="4">★★★★☆ — 4</option><option value="3">★★★☆☆ — 3</option><option value="2">★★☆☆☆ — 2</option><option value="1">★☆☆☆☆ — 1</option></select></div><div class="field" style="margin-top:12px"><label for="reviewText">Review</label><textarea id="reviewText" required minlength="10" placeholder="Tell us about freshness, quality and service..."></textarea></div><button class="btn btn-primary" style="width:100%;margin-top:14px">SUBMIT REVIEW</button></form>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // Product catalogue. In a real deployment these records should come from your backend/CMS.
+    const products = [
+      {id:1,name:"California Almonds",cat:"nuts",weight:"250g",price:299,old:350,img:"https://images.pexels.com/photos/8524295/pexels-photo-8524295.jpeg?auto=compress&cs=tinysrgb&w=1000",tag:"Bestseller"},
+      {id:2,name:"Premium Cashews",cat:"nuts",weight:"250g",price:299,old:350,img:"https://images.pexels.com/photos/5202093/pexels-photo-5202093.jpeg?auto=compress&cs=tinysrgb&w=1000",tag:"Bestseller"},
+      {id:3,name:"Pistachios",cat:"nuts",weight:"250g",price:349,old:450,img:"https://images.pexels.com/photos/86649/pexels-photo-86649.jpeg?auto=compress&cs=tinysrgb&w=1000",tag:"Bestseller"},
+      {id:4,name:"Walnut Kernels",cat:"nuts",weight:"250g",price:299,old:380,img:"https://images.pexels.com/photos/11350074/pexels-photo-11350074.jpeg?auto=compress&cs=tinysrgb&w=1000",tag:""},
+      {id:5,name:"Raisins (Kishmish)",cat:"dry",weight:"250g",price:149,old:220,img:"https://images.pexels.com/photos/3872418/pexels-photo-3872418.jpeg?auto=compress&cs=tinysrgb&w=1000",tag:"Value Pick"},
+      {id:6,name:"Mix Dry Fruits",cat:"mix",weight:"250g",price:299,old:380,img:"https://images.pexels.com/photos/5507692/pexels-photo-5507692.jpeg?auto=compress&cs=tinysrgb&w=1000",tag:"Bestseller"},
+      {id:7,name:"Dates Premium",cat:"dry",weight:"500g",price:399,old:480,img:"https://images.pexels.com/photos/18690566/pexels-photo-18690566.jpeg?auto=compress&cs=tinysrgb&w=1000",tag:""},
+      {id:8,name:"Roasted Nut Mix",cat:"mix",weight:"250g",price:329,old:420,img:"https://images.pexels.com/photos/6928273/pexels-photo-6928273.jpeg?auto=compress&cs=tinysrgb&w=1000",tag:""},
+      {id:9,name:"Dried Fruit & Nut Bowl",cat:"mix",weight:"250g",price:379,old:450,img:"https://images.pexels.com/photos/5202093/pexels-photo-5202093.jpeg?auto=compress&cs=tinysrgb&w=1000",tag:""},
+      {id:10,name:"Almond & Cashew Combo",cat:"mix",weight:"500g",price:549,old:650,img:"https://images.pexels.com/photos/86649/pexels-photo-86649.jpeg?auto=compress&cs=tinysrgb&w=1000",tag:"Combo"}
+    ];
+
+    const pageNames = ["home","shop","story","reviews","contact"];
+    let cart = JSON.parse(localStorage.getItem("bdn-cart") || "[]");
+    let wishlist = JSON.parse(localStorage.getItem("bdn-wishlist") || "[]");
+    let activeFilter = "all";
+
+    const $ = id => document.getElementById(id);
+    const money = n => "₹" + Number(n).toLocaleString("en-IN");
+    const esc = v => String(v).replace(/[&<>'"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","'":"&#39;","\"":"&quot;"}[c]));
+
+    function toast(message){
+      const t=$("toast"); t.textContent=message; t.classList.add("show");
+      clearTimeout(window.__toastTimer); window.__toastTimer=setTimeout(()=>t.classList.remove("show"),2800);
+    }
+
+    function productCard(p){
+      const liked=wishlist.includes(p.id);
+      return `<article class="product-card reveal" onclick="productDetails(${p.id},event)">
+        <div class="product-photo"><img loading="lazy" src="${p.img}" alt="${esc(p.name)}">
+          ${p.tag ? `<span class="badge">${esc(p.tag)}</span>` : ""}
+          <button class="heart wishlist-btn ${liked?"active":""}" aria-label="${liked?"Remove":"Add"} ${esc(p.name)} ${liked?"from":"to"} wishlist" onclick="toggleWishlist(${p.id},event)">${liked?"♥":"♡"}</button>
+        </div>
+        <div class="product-info"><h3>${esc(p.name)}</h3><div class="stars">★★★★★ <span style="color:var(--muted)">4.8</span></div>
+          <div class="price"><strong>${money(p.price)}</strong><del>${money(p.old)}</del><span class="weight">${p.weight}</span></div>
+          <button class="btn btn-dark small" onclick="addToCart(${p.id},event)"><i class="fa-solid fa-cart-shopping"></i> ADD TO CART</button>
+        </div></article>`;
+    }
+
+    function renderHome(){ $("homeProducts").innerHTML=products.slice(0,6).map(productCard).join(""); observeReveals(); }
+    function renderShop(){
+      const q=($("searchInput")?.value||"").toLowerCase().trim();
+      const list=products.filter(p=>(activeFilter==="all"||p.cat===activeFilter)&&(!q||(p.name+" "+p.cat).toLowerCase().includes(q)));
+      $("shopProducts").innerHTML=list.length?list.map(productCard).join(""):`<div style="grid-column:1/-1;text-align:center;padding:70px;color:var(--muted)"><i class="fa-solid fa-magnifying-glass" style="font-size:2rem"></i><p>No products found for “${esc(q)}”.</p><button class="btn btn-ghost" onclick="clearShopSearch()">CLEAR SEARCH</button></div>`;
+      observeReveals();
+    }
+    function clearShopSearch(){if($("searchInput"))$("searchInput").value="";activeFilter="all";document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x.dataset.filter==="all"));renderShop();}
+    function focusSearch(){goPage("shop");setTimeout(()=>$("searchInput")?.focus(),350);}
+    function goCategory(cat){goPage("shop");activeFilter=cat;setTimeout(()=>{document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x.dataset.filter===cat));renderShop()},60);}
+
+    function goPage(page){
+      if(!pageNames.includes(page))page="home";
+      document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+      $("page-"+page)?.classList.add("active");
+      document.querySelectorAll(".nav-link").forEach(n=>n.classList.toggle("active",n.dataset.page===page));
+      const menu=$("mobileMenu"); if(menu)menu.style.display="none";
+      history.replaceState(null,"","#"+page);
+      window.scrollTo({top:0,behavior:"smooth"});
+      if(page==="shop")renderShop();
+      setTimeout(observeReveals,80);
+    }
+    document.addEventListener("click",e=>{const el=e.target.closest("[data-page]");if(el){e.preventDefault();goPage(el.dataset.page)}});
+    window.addEventListener("hashchange",()=>goPage(location.hash.replace("#","")||"home"));
+
+    document.querySelectorAll(".filter").forEach(btn=>btn.addEventListener("click",()=>{
+      if(!btn.dataset.filter)return; activeFilter=btn.dataset.filter;
+      document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===btn)); renderShop();
+    }));
+
+    function addToCart(id,event){
+      event?.stopPropagation(); const found=cart.find(x=>x.id===id); if(found)found.qty++;else cart.push({id,qty:1});
+      saveCart();updateCart();openCart();toast("Added to cart");
+    }
+    function changeQty(id,delta){const item=cart.find(x=>x.id===id);if(!item)return;item.qty+=delta;if(item.qty<=0)cart=cart.filter(x=>x.id!==id);saveCart();updateCart();}
+    function removeFromCart(id){cart=cart.filter(x=>x.id!==id);saveCart();updateCart();toast("Item removed");}
+    function saveCart(){localStorage.setItem("bdn-cart",JSON.stringify(cart));}
+
+    function updateCart(){
+      const count=cart.reduce((a,b)=>a+b.qty,0);$("cartCount").textContent=count;
+      const items=$("cartItems");
+      if(!cart.length){items.innerHTML='<div style="text-align:center;color:var(--muted);padding:70px 20px"><i class="fa-solid fa-bag-shopping" style="font-size:2.5rem;color:var(--gold)"></i><p>Your cart is waiting for something delicious.</p><button class="btn btn-primary" onclick="closeCart();goPage(\'shop\')">START SHOPPING</button></div>';$('cartSubtotal').textContent="₹0";$('deliveryText').textContent="₹0";return;}
+      let total=0;
+      items.innerHTML=cart.map(c=>{const p=products.find(x=>x.id===c.id);if(!p)return"";total+=p.price*c.qty;return `<div class="cart-item"><img src="${p.img}" alt="${esc(p.name)}"><div><h4>${esc(p.name)}</h4><span>${money(p.price)} · ${p.weight}</span><div class="qty"><button aria-label="Decrease" onclick="changeQty(${p.id},-1)">−</button><b>${c.qty}</b><button aria-label="Increase" onclick="changeQty(${p.id},1)">+</button></div><button style="border:0;background:none;color:#b91c1c;padding:4px 0;cursor:pointer" onclick="removeFromCart(${p.id})">Remove</button></div><strong>${money(p.price*c.qty)}</strong></div>`}).join("");
+      $("cartSubtotal").textContent=money(total);$("deliveryText").textContent=total>=999?"FREE":money(60);
+    }
+    function openCart(){$("overlay").classList.add("show");$("cartDrawer").classList.add("show");updateCart();}
+    function closeCart(){$("overlay").classList.remove("show");$("cartDrawer").classList.remove("show");}
+
+    function toggleWishlist(id,event){event?.stopPropagation();wishlist=wishlist.includes(id)?wishlist.filter(x=>x!==id):[...wishlist,id];localStorage.setItem("bdn-wishlist",JSON.stringify(wishlist));renderHome();if($("page-shop").classList.contains("active"))renderShop();toast(wishlist.includes(id)?"Saved to wishlist":"Removed from wishlist");}
+    function productDetails(id,event){if(event?.target.closest("button"))return;const p=products.find(x=>x.id===id);if(!p)return;openModal("checkoutModal");$("checkoutBody").innerHTML=`<div class="checkout-grid"><div><img src="${p.img}" alt="${esc(p.name)}" style="width:100%;border-radius:18px;aspect-ratio:1;object-fit:cover"><h2 style="margin:18px 0 6px">${esc(p.name)}</h2><p style="color:var(--muted)">Premium selection · ${p.weight}</p><div class="price"><strong>${money(p.price)}</strong><del>${money(p.old)}</del></div></div><div class="checkout-summary"><h3>Quick buy</h3><p style="color:var(--muted)">Add this product to your cart and continue shopping.</p><button class="btn btn-primary" style="width:100%;margin-top:15px" onclick="addToCart(${p.id});closeModal('checkoutModal')">ADD TO CART</button></div></div>`;}
+
+    function getTotals(){const subtotal=cart.reduce((s,c)=>{const p=products.find(x=>x.id===c.id);return s+(p?p.price*c.qty:0)},0);const delivery=subtotal===0?0:(subtotal>=999?0:60);return{subtotal,delivery,total:subtotal+delivery};}
+    function checkout(){
+      if(!cart.length){toast("Your cart is empty");return;}
+      closeCart();const t=getTotals();openModal("checkoutModal");
+      const account=JSON.parse(localStorage.getItem("bdn-account")||"null");
+      $("checkoutBody").innerHTML=`<form onsubmit="placeOrder(event)"><div class="checkout-grid"><div><div class="field"><label for="coName">Full name</label><input id="coName" required value="${esc(account?.name||"")}"></div><div class="field" style="margin-top:12px"><label for="coPhone">Phone</label><input id="coPhone" required pattern="[0-9 +()-]{8,}" value="${esc(account?.phone||"")}"></div><div class="field" style="margin-top:12px"><label for="coAddress">Delivery address</label><textarea id="coAddress" required minlength="15" placeholder="House / flat, street, locality, Bengaluru, PIN"></textarea></div><div class="field" style="margin-top:12px"><label for="coPayment">Payment method</label><select id="coPayment"><option>Cash on Delivery</option><option>UPI / Online Payment (gateway required)</option></select></div></div><div class="checkout-summary"><h3>Order summary</h3>${cart.map(c=>{const p=products.find(x=>x.id===c.id);return `<div class="summary-row"><span>${esc(p.name)} × ${c.qty}</span><strong>${money(p.price*c.qty)}</strong></div>`}).join("")}<div class="summary-row"><span>Subtotal</span><strong>${money(t.subtotal)}</strong></div><div class="summary-row"><span>Delivery</span><strong>${t.delivery?money(t.delivery):"FREE"}</strong></div><div class="summary-row" style="font-size:1.1rem"><span>Total</span><strong>${money(t.total)}</strong></div><button class="btn btn-primary" style="width:100%;margin-top:15px">PLACE ORDER</button><small style="display:block;color:var(--muted);margin-top:10px">This single-file demo creates a local order. Connect your payment gateway/backend for real online payments and inventory.</small></div></div></form>`;
+    }
+    function placeOrder(e){
+      e.preventDefault();const t=getTotals();const now=new Date();const id=`BDN-${now.getFullYear()}${String(now.getMonth()+1).padStart(2,"0")}${String(now.getDate()).padStart(2,"0")}-${Math.floor(1000+Math.random()*9000)}`;
+      const order={id,name:$("coName").value.trim(),phone:$("coPhone").value.trim(),address:$("coAddress").value.trim(),payment:$("coPayment").value,total:t.total,items:cart.map(c=>({...c})) ,status:"Order Placed",created:now.toISOString()};
+      localStorage.setItem("bdn-last-order",JSON.stringify(order));localStorage.setItem("bdn-order-"+id,JSON.stringify(order));cart=[];saveCart();updateCart();
+      $("checkoutBody").innerHTML=`<div class="success"><h2>Order placed successfully 🎉</h2><p>Your order ID is <strong>${id}</strong>.</p><p style="color:var(--muted)">Keep this ID to track your order. For same-day Bengaluru delivery, the store team can confirm delivery timing by phone.</p><button type="button" class="btn btn-dark" onclick="closeModal('checkoutModal');openTrack();$(\'trackInput\').value=\'${id}\'">TRACK ORDER</button></div>`;
+      toast("Order placed successfully");
+    }
+
+    function openModal(id){$(id).classList.add("show");}
+    function closeModal(id){$(id).classList.remove("show");}
+    document.querySelectorAll(".modal-wrap").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)closeModal(m.id)}));
+    document.addEventListener("keydown",e=>{if(e.key==="Escape"){document.querySelectorAll(".modal-wrap.show").forEach(m=>closeModal(m.id));closeCart();}});
+
+    function openAccount(){const a=JSON.parse(localStorage.getItem("bdn-account")||"null");if(a){$("accountName").value=a.name||"";$("accountPhone").value=a.phone||"";}openModal("accountModal");}
+    function saveAccount(e){e.preventDefault();localStorage.setItem("bdn-account",JSON.stringify({name:$("accountName").value.trim(),phone:$("accountPhone").value.trim()}));closeModal("accountModal");toast("Account details saved on this device");}
+    function openTrack(){$("trackResult").innerHTML="";openModal("trackModal");}
+    function trackOrder(e){e.preventDefault();const id=$("trackInput").value.trim().toUpperCase();const o=JSON.parse(localStorage.getItem("bdn-order-"+id)||"null");$("trackResult").innerHTML=o?`<div class="checkout-summary"><strong>${esc(o.id)}</strong><div class="order-status"><i class="fa-solid fa-circle-check"></i>${esc(o.status)}</div><p><b>${esc(o.name)}</b><br>${esc(o.address)}</p><p>Total: <strong>${money(o.total)}</strong></p><small style="color:var(--muted)">For a live tracking timeline, connect the order API/CRM to this interface.</small></div>`:`<div class="checkout-summary">No local order found for <strong>${esc(id)}</strong>. Check the ID or contact the store on <a href="tel:06360194912">063601 94912</a>.</div>`;}
+
+    function openReview(){openModal("reviewModal");}
+    function submitReview(e){e.preventDefault();const r={name:$("reviewName").value.trim(),rating:Number($("reviewRating").value),text:$("reviewText").value.trim(),date:new Date().toISOString()};const reviews=JSON.parse(localStorage.getItem("bdn-reviews")||"[]");reviews.unshift(r);localStorage.setItem("bdn-reviews",JSON.stringify(reviews));closeModal("reviewModal");toast("Thank you — your review was saved");}
+
+    $("themeToggle").onclick=()=>{const dark=document.documentElement.dataset.theme==="dark";document.documentElement.dataset.theme=dark?"":"dark";localStorage.setItem("bdn-theme",dark?"light":"dark");$("themeToggle").innerHTML=dark?'<i class="fa-solid fa-moon"></i>':'<i class="fa-solid fa-sun"></i>';};
+    if(localStorage.getItem("bdn-theme")==="dark"){document.documentElement.dataset.theme="dark";$("themeToggle").innerHTML='<i class="fa-solid fa-sun"></i>';}
+    $("menuBtn").onclick=()=>{const m=$("mobileMenu");m.style.display=m.style.display==="none"?"block":"none";};
+
+    function observeReveals(){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");io.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll(".reveal:not(.visible)").forEach(el=>io.observe(el));}
+    function counter(){document.querySelectorAll("[data-count]").forEach(el=>{const target=parseFloat(el.dataset.count);const duration=1100,t0=performance.now();function step(t){const p=Math.min(1,(t-t0)/duration),v=target*p;el.textContent=target===4.2?v.toFixed(1):Math.round(v)+(target===50?"K":"")+(target===8||target===100?"+":"");if(p<1)requestAnimationFrame(step)}requestAnimationFrame(step)});}
+    function subscribe(e){e.preventDefault();const email=e.target.querySelector("input").value.trim().toLowerCase();const list=JSON.parse(localStorage.getItem("bdn-subscribers")||"[]");if(!list.includes(email))list.push(email);localStorage.setItem("bdn-subscribers",JSON.stringify(list));e.target.reset();toast("Subscribed successfully — welcome to the family!");}
+    function contactSubmit(e){e.preventDefault();const data={name:$("name").value.trim(),phone:$("phone").value.trim(),email:$("email").value.trim(),message:$("message").value.trim(),date:new Date().toISOString()};const msgs=JSON.parse(localStorage.getItem("bdn-messages")||"[]");msgs.push(data);localStorage.setItem("bdn-messages",JSON.stringify(msgs));e.target.reset();toast("Message saved — our team can follow up from your connected CRM/email service.");}
+
+    const back=$("backTop");window.addEventListener("scroll",()=>back.classList.toggle("show",window.scrollY>500));back.onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
+    if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!matchMedia("(pointer:fine)").matches===false){window.addEventListener("scroll",()=>{document.querySelectorAll("[data-parallax]").forEach(el=>el.style.transform=`translateY(${window.scrollY*.08}px) scale(1.02)`);},{passive:true});}
+    if(matchMedia("(pointer:fine)").matches){const dot=document.querySelector(".cursor-dot"),ring=document.querySelector(".cursor-ring");window.addEventListener("pointermove",e=>{dot.style.left=ring.style.left=e.clientX+"px";dot.style.top=ring.style.top=e.clientY+"px"});document.addEventListener("pointerover",e=>{if(e.target.closest("button,a,.product-card")){ring.style.width="48px";ring.style.height="48px"}});document.addEventListener("pointerout",e=>{if(e.target.closest("button,a,.product-card")){ring.style.width="30px";ring.style.height="30px"}});}else{document.querySelector(".cursor-dot").style.display=document.querySelector(".cursor-ring").style.display="none";}
+
+    window.addEventListener("load",()=>{setTimeout(()=>{$("loader").classList.add("hide");document.body.classList.remove("loading")},450);renderHome();renderShop();updateCart();observeReveals();setTimeout(counter,500);const hash=location.hash.replace("#","");goPage(pageNames.includes(hash)?hash:"home");});
+  </script>
+</body>
+</html>
